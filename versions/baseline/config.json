@@ -1,0 +1,15 @@
+{
+  "description": "The starter prompt, unchanged. The lead and the package data are appended as the 'below' it refers to; tools and plumbing are the same as every other version.",
+  "made_by": "human (starting point)",
+  "model": "gemini-4-live",
+  "voice": "Aoede",
+  "prompt_file": "starter_prompt.md",
+  "appendix_files": [
+    "data/package_details.md",
+    "data/paris_swiss_package_listing.md",
+    "data/price_guide.md",
+    "data/company_facts.md",
+    "data/flight_fares_15dec.md"
+  ],
+  "start_cue": "(The call has connected. The customer has picked up the phone.)"
+}

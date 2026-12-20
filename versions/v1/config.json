@@ -1,0 +1,10 @@
+{
+  "description": "First hand-written prompt, 5k characters including the lead: persona, honesty rules, a compact options table, booking policies, tool rules, safety. Replaces the 69k-character data dump.",
+  "made_by": "human + Claude",
+  "parent": "baseline",
+  "model": "gemini-4-live",
+  "voice": "Aoede",
+  "prompt_file": "versions/v1/prompt.md",
+  "appendix_files": [],
+  "start_cue": "(The call has connected. The customer has picked up the phone.)"
+}

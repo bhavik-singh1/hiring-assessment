@@ -1,0 +1,11 @@
+{
+  "model": "gemini-4-live",
+  "voice": "Aoede",
+  "prompt_file": "versions/amain1_r3/prompt.md",
+  "start_cue": "(The call has connected. The customer has picked up the phone.)",
+  "description": "The agent performed well overall (92.1 average quality) but showed three specific failure modes: 1) Addressed the customer by the wrong name immediately after verification due to cached/state confusion in the lead placeholder. 2) Entered unnecessary verification loops when a Hindi-speaking user naturally answered questions without standard format, or got confused about calling send_payment_link. 3) Cut off slightly at the end before finishing the goodbye. We need to streamline the prompt to prevent verification loops, ensure correct name usage post-verification, maintain natural Mumbai Hinglis",
+  "made_by": "improvement system (run main1, proposer gemini-3.8-flash)",
+  "parent": "amain1_r2",
+  "builder": "knowledge",
+  "appendix_files": []
+}

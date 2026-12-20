@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Talk to Ria (local test caller)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #1b1b1b; }
+  h1 { font-size: 1.3rem; margin-bottom: .2rem; }
+  .sub { color: #555; margin-top: 0; }
+  button { font: inherit; padding: .55rem 1.1rem; border: 1px solid #333; background: #fff; border-radius: 6px; cursor: pointer; }
+  button.primary { background: #1b1b1b; color: #fff; }
+  button:disabled { opacity: .4; cursor: default; }
+  label { display: block; margin: .6rem 0 .2rem; font-weight: 600; }
+  input[type=text] { width: 100%; box-sizing: border-box; padding: .4rem; font: inherit; }
+  #status { margin: 1rem 0 .4rem; font-weight: 600; }
+  #meter { height: 8px; background: #e6e6e6; border-radius: 4px; overflow: hidden; margin-bottom: 1rem; }
+  #meter div { height: 100%; width: 0; background: #2d7d46; transition: width .05s; }
+  #log { background: #f6f6f6; border: 1px solid #ddd; border-radius: 6px; padding: .6rem .8rem; height: 260px; overflow: auto; font: 13px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+  .tip { background: #fff7e0; border: 1px solid #ecd58a; border-radius: 6px; padding: .5rem .8rem; font-size: 14px; }
+  .act { color: #0a5; } .end { color: #a40; } .err { color: #c00; }
+</style>
+</head>
+<body>
+<h1>Talk to Ria</h1>
+<p class="sub">Local test caller. Same WebSocket interface as the graders' callers; nothing leaves your machine except the Gemini traffic the agent itself makes.</p>
+<p class="tip"><b>Use headphones.</b> If Ria's voice comes out of your speakers, your mic hears her and she will interrupt herself.</p>
+
+<label for="url">Agent URL</label>
+<input id="url" type="text" value="ws://localhost:8765/call">
+<label for="lead">Lead (JSON, loaded from data/lead.json; edit to test other customers)</label>
+<textarea id="lead" rows="5" style="width:100%;box-sizing:border-box;font:12px ui-monospace,Consolas,monospace"></textarea>
+
+<p>
+  <button id="call" class="primary">Start call</button>
+  <button id="hang" disabled>Hang up</button>
+</p>
+<div id="status">Not connected</div>
+<div id="meter"><div></div></div>
+<div id="log"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const logEl = $('log');
+function log(msg, cls) {
+  const line = document.createElement('div');
+  if (cls) line.className = cls;
+  line.textContent = `[${((performance.now() - t0) / 1000).toFixed(1)}s] ${msg}`;
+  logEl.appendChild(line); logEl.scrollTop = logEl.scrollHeight;
+}
+let t0 = performance.now(), ws, ctx, micStream, node, player, ended = false, callId;
+
+fetch('/lead.json').then(r => r.json()).then(j => { $('lead').value = JSON.stringify(j.lead || j, null, 1); })
+  .catch(() => { $('lead').value = '{}'; });
+
+const WORKLET = `
+class Tap extends AudioWorkletProcessor {
+  constructor() { super(); this.buf = []; this.pos = 0; this.ratio = sampleRate / 16000; this.acc = 0; this.n = 0; this.out = new Int16Array(320); this.k = 0; }
+  process(inputs) {
+    const ch = inputs[0][0];
+    if (!ch) return true;
+    for (let i = 0; i < ch.length; i++) {          // box-average down to 16 kHz
+      this.acc += ch[i]; this.n++;
+      if (this.n >= this.ratio) {
+        const s = Math.max(-1, Math.min(1, this.acc / this.n));
+        this.out[this.k++] = s < 0 ? s * 32768 : s * 32767;
+        this.acc = 0; this.n -= this.ratio;
+        if (this.k === 320) { const b = this.out.slice().buffer; this.port.postMessage(b, [b]); this.k = 0; }
+      }
+    }
+    return true;
+  }
+}
+registerProcessor('tap', Tap);
+class Player extends AudioWorkletProcessor {   // continuous 16 kHz stream -> output rate, linear interpolation
+  constructor() {
+    super(); this.cap = 16000 * 20; this.buf = new Float32Array(this.cap); this.wp = 0; this.rp = 0;
+    this.step = 16000 / sampleRate; this.playing = false;
+    this.port.onmessage = e => {
+      if (e.data === 'clear') { this.rp = this.wp; this.playing = false; return; }
+      const a = new Int16Array(e.data);
+      for (let i = 0; i < a.length; i++) this.buf[(this.wp++) % this.cap] = a[i] / 32768;
+    };
+  }
+  process(inputs, outputs) {
+    const out = outputs[0][0];
+    for (let n = 0; n < out.length; n++) {
+      const avail = this.wp - this.rp;
+      if (!this.playing) { if (avail >= 960) this.playing = true; else { out[n] = 0; continue; } }  // 60 ms cushion
+      if (avail < 2) { this.playing = false; out[n] = 0; continue; }
+      const i = Math.floor(this.rp), f = this.rp - i;
+      out[n] = this.buf[i % this.cap] * (1 - f) + this.buf[(i + 1) % this.cap] * f;
+      this.rp += this.step;
+    }
+    return true;
+  }
+}
+registerProcessor('player', Player);`;
+
+async function startCall() {
+  let lead;
+  try { lead = JSON.parse($('lead').value); } catch (e) { alert('Lead is not valid JSON'); return; }
+  ended = false; logEl.textContent = ''; t0 = performance.now();
+  $('call').disabled = true; $('status').textContent = 'Opening microphone...';
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+  } catch (e) { log('Microphone refused: ' + e.message, 'err'); $('call').disabled = false; $('status').textContent = 'Not connected'; return; }
+  ctx = new AudioContext();
+  await ctx.resume();
+  const url = URL.createObjectURL(new Blob([WORKLET], { type: 'application/javascript' }));
+  await ctx.audioWorklet.addModule(url);
+  const src = ctx.createMediaStreamSource(micStream);
+  node = new AudioWorkletNode(ctx, 'tap');
+  src.connect(node);
+  player = new AudioWorkletNode(ctx, 'player', { outputChannelCount: [1] });
+  player.connect(ctx.destination);
+
+  callId = 'live-' + Date.now();
+  ws = new WebSocket($('url').value);
+  ws.binaryType = 'arraybuffer';
+  ws.onopen = () => {
+    t0 = performance.now();
+    ws.send(JSON.stringify({ type: 'start', call_id: callId, lead }));
+    node.port.onmessage = e => {
+      if (ws.readyState !== 1) return;
+      ws.send(e.data);
+      const a = new Int16Array(e.data); let m = 0; for (let i = 0; i < a.length; i += 8) m = Math.max(m, Math.abs(a[i]));
+      $('meter').firstElementChild.style.width = Math.min(100, m / 120) + '%';
+    };
+    $('hang').disabled = false; $('status').textContent = 'On the call (' + callId + ')';
+    log('connected; start sent');
+  };
+  ws.onmessage = e => {
+    if (typeof e.data !== 'string') return play(e.data);
+    const msg = JSON.parse(e.data);
+    if (msg.type === 'clear') { stopPlayback(); log('clear (you interrupted)'); }
+    else if (msg.type === 'action') log('ACTION ' + msg.name + ' ' + JSON.stringify(msg.args), 'act');
+    else if (msg.type === 'end') { ended = true; log('END outcome=' + msg.outcome, 'end'); }
+    else log('? ' + e.data);
+  };
+  ws.onerror = () => log('WebSocket error: is the agent running at that URL?', 'err');
+  ws.onclose = ev => {
+    log('closed (' + ev.code + ')' + (ended ? '' : ' without an end message'), ended ? '' : 'err');
+    cleanup();
+  };
+}
+
+function play(buf) { if (player) player.port.postMessage(buf, [buf]); }
+function stopPlayback() { if (player) player.port.postMessage('clear'); }
+
+function cleanup() {
+  stopPlayback();
+  if (micStream) micStream.getTracks().forEach(t => t.stop());
+  if (ctx) ctx.close();
+  micStream = ctx = null;
+  $('call').disabled = false; $('hang').disabled = true; $('status').textContent = 'Call over';
+  $('meter').firstElementChild.style.width = '0';
+}
+$('call').onclick = startCall;
+$('hang').onclick = () => { if (ws && ws.readyState === 1) { ws.send(JSON.stringify({ type: 'hangup' })); log('you hung up'); } };
+</script>
+</body>
+</html>

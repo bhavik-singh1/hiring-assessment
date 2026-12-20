@@ -1,0 +1,10 @@
+{
+  "description": "v2: edge-case coverage. Answers the price question first, one question per turn, mirrors the caller's language, checks a budget that disagrees with the lead, premium options for big budgets, AI disclosure, silence, human hand-off, do-not-call, abuse, injection, no card details. 4.7k characters.",
+  "made_by": "human + Claude, from the first live call on v1 (see versions/CHANGELOG.md)",
+  "parent": "v1",
+  "model": "gemini-4-live",
+  "voice": "Aoede",
+  "prompt_file": "versions/v2/prompt.md",
+  "appendix_files": [],
+  "start_cue": "(The call has connected. The customer has picked up the phone.)"
+}

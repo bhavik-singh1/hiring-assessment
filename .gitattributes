@@ -1,0 +1,5 @@
+# Shell scripts must keep LF endings or macOS/Linux fail with "bad interpreter".
+* text=auto eol=lf
+*.wav binary
+*.jpg binary
+*.png binary

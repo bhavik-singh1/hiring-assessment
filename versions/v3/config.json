@@ -1,0 +1,11 @@
+{
+  "description": "v3: nothing typed in by hand. The prompt is a generic template; OPTIONS, MONEY and the date come from data/ for each lead (ria/knowledge.py). get_details tool reads any other fact from the data. Payment links are checked against the data before they are sent. (An explicit thinkingLevel was tried and dropped: it makes gemini-4-live stop emitting tool calls.)",
+  "made_by": "human + Claude, from live call 3 on v2 (versions/CHANGELOG.md)",
+  "parent": "v2",
+  "model": "gemini-4-live",
+  "voice": "Aoede",
+  "builder": "knowledge",
+  "prompt_file": "versions/v3/prompt.md",
+  "appendix_files": [],
+  "start_cue": "(The call has connected. The customer has picked up the phone.)"
+}

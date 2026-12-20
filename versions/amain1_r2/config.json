@@ -1,0 +1,11 @@
+{
+  "model": "gemini-4-live",
+  "voice": "Aoede",
+  "prompt_file": "versions/amain1_r2/prompt.md",
+  "start_cue": "(The call has connected. The customer has picked up the phone.)",
+  "description": "The previous prompt used the expensive 'plain' builder, hallucinated non-existent discounts/packages/cancellation policies, addressed unverified callers by the lead name ('Rohan'), leaked confidential lead details to unverified callers, failed to discover key constraints (honeymoon, vegetarian diet, group party total budget), recommended packages that exceeded the total group budget, and frequently cut off without a proper goodbye.",
+  "made_by": "improvement system (run main1, proposer gemini-3.8-flash)",
+  "parent": "baseline",
+  "builder": "knowledge",
+  "appendix_files": []
+}

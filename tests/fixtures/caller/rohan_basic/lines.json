@@ -1,0 +1,12 @@
+{
+  "voice": "Puck",
+  "style": "",
+  "lines": {
+    "01_hello": "Haan hello? Kaun bol raha hai?",
+    "02_price": "Haan haan, maine abhi website pe Paris aur Switzerland ka trip banaya tha. Total kitna padega?",
+    "03_bargein": "Ek minute, ek minute. Flights included hain ki nahi?",
+    "04_budget": "Hum do log hain, May mein jaana hai, aur budget around paanch lakh hai.",
+    "05_whatsapp": "Achha. Ek kaam karo, details WhatsApp pe bhej do, main wife se discuss karke batata hoon.",
+    "06_bye": "Theek hai, thank you. Bye."
+  }
+}

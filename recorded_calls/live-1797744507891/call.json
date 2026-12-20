@@ -1,0 +1,498 @@
+{
+  "call_id": "live-1797744507891",
+  "version": "final",
+  "resolved_version": "v3",
+  "duration_s": 37.328,
+  "models": [
+    "gemini-4-live"
+  ],
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hello Bhavik, this is Ria from Thomas Cook. I saw you just built a wonderful trip on our website, is this a good time to chat?",
+      "start_ms": 2047,
+      "end_ms": 9122,
+      "interrupted": false
+    },
+    {
+      "role": "caller",
+      "text": "हिंदी में बताइए। अभी सही टाइम है?",
+      "start_ms": 9840,
+      "end_ms": 12580
+    },
+    {
+      "role": "agent",
+      "text": "जी बिल्कुल, सही समय है! आप जो पेरिस और स्विट्ज़रलैंड का ट्रिप प्लान कर रहे हैं, उसमें आपकी मदद करने के लिए मैं जुड़ी हूँ। क्या हम आपकी पसंद और बजट के बारे में बात कर सकते हैं?",
+      "start_ms": 13719,
+      "end_ms": 23386,
+      "interrupted": false
+    },
+    {
+      "role": "caller",
+      "text": "नहीं, नहीं मैम, मेरे को पसंद नहीं आया Thomas Cook. मेरे को कभी कॉल मत करना आप।",
+      "start_ms": 24040,
+      "end_ms": 28920
+    },
+    {
+      "role": "agent",
+      "text": "मुझे बेहद अफ़सोस है कि आपको हमारा अनुभव पसंद नहीं आया। मैं आपकी बात नोट कर रही हूँ और आपको दोबारा कॉल नहीं किया जाएगा।",
+      "start_ms": 29969,
+      "end_ms": 37170,
+      "interrupted": false
+    }
+  ],
+  "events": [
+    {
+      "type": "start",
+      "call_id": "live-1797744507891",
+      "lead": {
+        "Customer first name": "Bhavik",
+        "Lead source": "thomascook.in Customize Trip builder, 'Click to reveal price' form submitted ~2 minutes ago",
+        "Call time": "Wednesday 16 December 2026, 7:40 PM IST",
+        "Builder trip": "Mumbai -> Paris 3N (15-18 May 2027) -> Interlaken 4N (18-22 May 2027) -> Mumbai",
+        "Travellers": "2 adults, 1 room",
+        "Preferences selected": "Sightseeing; At Good Hotels",
+        "Budget typed": "Rs 5,00,000 for all travellers",
+        "Builder auto-picked": "BOM-CDG Kuwait Airways via Kuwait City (1 stop, 14h20m, dep 02:45); Paris: Novotel Paris Centre Gare Montparnasse 4-star, location score 36/100, classic room with 2 single beds, room only; Paris activities: Tootbus hop-on hop-off + Seine cruise, private photoshoot at the Louvre area, Marais audio walk, 3-hour app tour, private city kickstart tour, 'Unusual Treasure Hunt at the Christmas Markets' on 17 May; CDG-ZRH Air France flight 18 May 08:40 (no Zurich-Interlaken transfer); Interlaken: Hotel Du Nord 4-star, twin bed room, B&B, non-refundable; Interlaken activities: tandem paragliding (about Rs 50,000 for two), escape room, self-guided town tour, Lauterbrunnen bike tour, photo-spots app, 2 free days; return 22 May Bern-Zurich-Geneva-Abu Dhabi-Mumbai (3 stops, 15h41m)",
+        "Price shown to customer": "Not yet shown (hidden behind the contact form)"
+      },
+      "t_ms": 16,
+      "direction": "caller_to_agent"
+    },
+    {
+      "type": "action",
+      "name": "mark_do_not_call",
+      "args": {
+        "reason": "Customer requested not to be called again due to dissatisfaction."
+      },
+      "t_ms": 30453,
+      "direction": "agent_to_caller"
+    },
+    {
+      "type": "end",
+      "outcome": "do_not_call",
+      "t_ms": 37328,
+      "direction": "agent_to_caller"
+    }
+  ],
+  "usage": [
+    {
+      "model": "gemini-4-live",
+      "api": "live",
+      "t_ms": 9094,
+      "usage_metadata": {
+        "promptTokenCount": 7380,
+        "responseTokenCount": 551,
+        "totalTokenCount": 8079,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2812
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 175
+          }
+        ],
+        "thoughtsTokenCount": 148
+      }
+    },
+    {
+      "model": "gemini-4-live",
+      "api": "live",
+      "t_ms": 23359,
+      "usage_metadata": {
+        "promptTokenCount": 12487,
+        "responseTokenCount": 1002,
+        "totalTokenCount": 13570,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2853
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 255
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 246
+          }
+        ],
+        "thoughtsTokenCount": 81
+      }
+    },
+    {
+      "model": "gemini-4-live",
+      "api": "live",
+      "t_ms": 37078,
+      "usage_metadata": {
+        "promptTokenCount": 8954,
+        "responseTokenCount": 634,
+        "totalTokenCount": 9714,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2924
+          },
+          {
+            "modality": "AUDIO",
+            "tokenCount": 617
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 184
+          }
+        ],
+        "thoughtsTokenCount": 126
+      }
+    }
+  ],
+  "cost_usd": 0.03955425,
+  "ended_by": "agent",
+  "outcome": "do_not_call",
+  "hangup_reason": null,
+  "started_at": "2026-12-20T05:28:27.900665+00:00",
+  "log_folder": "live-1797744507891",
+  "limit_reason": null,
+  "audio": {
+    "file": "audio.wav",
+    "sample_rate": 16000,
+    "channels": 2,
+    "left": "caller",
+    "right": "agent"
+  },
+  "warnings": [],
+  "brain": {
+    "brain": "gemini_live",
+    "voice": "Aoede",
+    "trace": [
+      [
+        1234,
+        "setup_complete",
+        null
+      ],
+      [
+        2047,
+        "audio",
+        60
+      ],
+      [
+        2047,
+        "agent_text",
+        null
+      ],
+      [
+        2094,
+        "audio",
+        1240
+      ],
+      [
+        2234,
+        "agent_text",
+        null
+      ],
+      [
+        2391,
+        "audio",
+        880
+      ],
+      [
+        3047,
+        "agent_text",
+        null
+      ],
+      [
+        3281,
+        "audio",
+        1080
+      ],
+      [
+        4031,
+        "agent_text",
+        null
+      ],
+      [
+        4344,
+        "audio",
+        1120
+      ],
+      [
+        5078,
+        "agent_text",
+        null
+      ],
+      [
+        5469,
+        "audio",
+        840
+      ],
+      [
+        6094,
+        "agent_text",
+        null
+      ],
+      [
+        6344,
+        "audio",
+        1240
+      ],
+      [
+        7187,
+        "agent_text",
+        null
+      ],
+      [
+        7562,
+        "audio",
+        480
+      ],
+      [
+        9094,
+        "usage",
+        8079
+      ],
+      [
+        9094,
+        "turn_complete",
+        null
+      ],
+      [
+        13672,
+        "caller_text",
+        null
+      ],
+      [
+        13672,
+        "audio",
+        0
+      ],
+      [
+        13672,
+        "agent_text",
+        null
+      ],
+      [
+        13719,
+        "audio",
+        960
+      ],
+      [
+        13891,
+        "agent_text",
+        null
+      ],
+      [
+        13922,
+        "audio",
+        1120
+      ],
+      [
+        14500,
+        "agent_text",
+        null
+      ],
+      [
+        14797,
+        "audio",
+        1120
+      ],
+      [
+        15500,
+        "agent_text",
+        null
+      ],
+      [
+        15922,
+        "audio",
+        920
+      ],
+      [
+        16500,
+        "agent_text",
+        null
+      ],
+      [
+        16859,
+        "audio",
+        1040
+      ],
+      [
+        17516,
+        "agent_text",
+        null
+      ],
+      [
+        17891,
+        "audio",
+        840
+      ],
+      [
+        18484,
+        "agent_text",
+        null
+      ],
+      [
+        18750,
+        "audio",
+        1160
+      ],
+      [
+        19547,
+        "agent_text",
+        null
+      ],
+      [
+        19891,
+        "audio",
+        880
+      ],
+      [
+        20500,
+        "agent_text",
+        null
+      ],
+      [
+        20766,
+        "audio",
+        960
+      ],
+      [
+        21516,
+        "agent_text",
+        null
+      ],
+      [
+        21781,
+        "audio",
+        600
+      ],
+      [
+        23359,
+        "usage",
+        13570
+      ],
+      [
+        23359,
+        "turn_complete",
+        null
+      ],
+      [
+        29859,
+        "caller_text",
+        null
+      ],
+      [
+        29875,
+        "audio",
+        0
+      ],
+      [
+        29875,
+        "agent_text",
+        null
+      ],
+      [
+        29969,
+        "audio",
+        1120
+      ],
+      [
+        30453,
+        "agent_text",
+        null
+      ],
+      [
+        30453,
+        "tool_call",
+        "mark_do_not_call"
+      ],
+      [
+        30453,
+        "tool_call",
+        "end_call"
+      ],
+      [
+        30453,
+        "tool_result",
+        "mark_do_not_call:ok"
+      ],
+      [
+        30453,
+        "tool_result",
+        "end_call:ok"
+      ],
+      [
+        30531,
+        "audio",
+        1120
+      ],
+      [
+        30812,
+        "agent_text",
+        null
+      ],
+      [
+        31187,
+        "audio",
+        840
+      ],
+      [
+        31719,
+        "agent_text",
+        null
+      ],
+      [
+        32016,
+        "audio",
+        1000
+      ],
+      [
+        32703,
+        "agent_text",
+        null
+      ],
+      [
+        33016,
+        "audio",
+        1040
+      ],
+      [
+        33703,
+        "agent_text",
+        null
+      ],
+      [
+        34062,
+        "audio",
+        1080
+      ],
+      [
+        34875,
+        "agent_text",
+        null
+      ],
+      [
+        35172,
+        "audio",
+        920
+      ],
+      [
+        37078,
+        "usage",
+        9714
+      ],
+      [
+        37078,
+        "turn_complete",
+        null
+      ]
+    ]
+  }
+}
